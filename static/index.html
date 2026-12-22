@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContextForge — Everything in context.</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+<header class="header">
+    <a class="brand" href="#overview">
+        ContextForge<span>.</span>
+    </a>
+
+    <nav class="navigation">
+        <button class="nav-btn active" data-page="overview">Overview</button>
+        <button class="nav-btn" data-page="studio">Studio</button>
+        <button class="nav-btn" data-page="sources">Sources</button>
+        <button class="nav-btn" data-page="tools">Tools</button>
+        <button class="nav-btn" data-page="activity">Activity</button>
+    </nav>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        <span id="system-status">Connecting...</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- OVERVIEW -->
+
+    <section id="overview" class="page active">
+
+        <div class="eyebrow">THE INTELLIGENT DEVELOPER WORKSPACE</div>
+
+        <div class="hero">
+            <div>
+                <h1>Everything in<br><em>context.</em></h1>
+
+                <p class="hero-description">
+                    Your repositories, source code and databases.
+                    Connected through one intelligent agent.
+                </p>
+
+                <button class="primary-btn" data-go="studio">
+                    Enter the Studio ↗
+                </button>
+            </div>
+
+            <div class="hero-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+
+                <div class="orbit-core">Cf.</div>
+
+                <span class="orbit-label github-label">GitHub</span>
+                <span class="orbit-label files-label">Files</span>
+                <span class="orbit-label database-label">SQLite</span>
+                <span class="orbit-label agent-label">AI Agent</span>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <span class="metric-number" id="tool-count">—</span>
+                <span>Registered MCP tools</span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-number">03</span>
+                <span>Connected source types</span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-number">01</span>
+                <span>Intelligent agent</span>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <span class="eyebrow">01 / CAPABILITIES</span>
+            <h2>Knowledge, without boundaries.</h2>
+        </div>
+
+        <div class="card-grid">
+
+            <article class="feature-card">
+                <span class="card-number">01</span>
+                <h3>Explore repositories.</h3>
+                <p>Discover public GitHub projects, issues and recent commits.</p>
+                <button class="text-btn" data-go="sources">Explore sources ↗</button>
+            </article>
+
+            <article class="feature-card">
+                <span class="card-number">02</span>
+                <h3>Understand your code.</h3>
+                <p>Read, search and understand permitted workspace files.</p>
+                <button class="text-btn" data-go="studio">Ask the agent ↗</button>
+            </article>
+
+            <article class="feature-card">
+                <span class="card-number">03</span>
+                <h3>Discover insights.</h3>
+                <p>Retrieve development data through read-only database tools.</p>
+                <button class="text-btn" data-go="studio">Explore data ↗</button>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- AGENT STUDIO -->
+
+    <section id="studio" class="page">
+
+        <div class="eyebrow">02 / INTELLIGENCE STUDIO</div>
+
+        <h1 class="page-title">Ask. Explore. <em>Understand.</em></h1>
+
+        <p class="page-description">
+            One conversation interface. Multiple sources of knowledge.
+        </p>
+
+        <div class="studio-layout">
+
+            <div class="conversation-panel">
+
+                <div id="conversation" class="conversation">
+
+                    <div class="welcome-message">
+                        <span class="eyebrow">YOUR AI DEVELOPER AGENT</span>
+                        <h2>What are we exploring today?</h2>
+                        <p>Ask about your code, GitHub repositories or development data.</p>
+                    </div>
+
+                </div>
+
+                <div class="suggestions">
+
+                    <button class="prompt-chip"
+                        data-prompt="How many tasks are pending in our database?">
+                        Pending tasks ↗
+                    </button>
+
+                    <button class="prompt-chip"
+                        data-prompt="Read sample.py and explain the code.">
+                        Explain my code ↗
+                    </button>
+
+                    <button class="prompt-chip"
+                        data-prompt="Tell me about the microsoft/vscode repository.">
+                        Explore GitHub ↗
+                    </button>
+
+                </div>
+
+                <form id="chat-form" class="composer">
+
+                    <textarea
+                        id="question"
+                        placeholder="Ask anything about your workspace..."
+                        maxlength="4000"
+                        required
+                    ></textarea>
+
+                    <div class="composer-bottom">
+                        <span>GitHub · Files · SQLite</span>
+                        <button id="send-btn" class="primary-btn" type="submit">
+                            Ask ContextForge ↗
+                        </button>
+                    </div>
+
+                </form>
+
+                <p class="small-note">
+                    Requests and retrieved context may be sent to the configured AI provider.
+                </p>
+
+            </div>
+
+            <aside class="trace-panel">
+
+                <div class="eyebrow">EXECUTION DETAILS</div>
+                <h3>Behind the answer.</h3>
+
+                <p class="small-note">
+                    Actual tool calls from your latest completed request.
+                </p>
+
+                <div class="trace-metrics">
+                    <div>
+                        <span id="trace-count">—</span>
+                        <small>Tool calls</small>
+                    </div>
+
+                    <div>
+                        <span id="trace-time">—</span>
+                        <small>Execution time</small>
+                    </div>
+                </div>
+
+                <div id="execution-trace">
+                    <p class="empty-state">
+                        Submit a question to inspect its execution trace.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOURCES -->
+
+    <section id="sources" class="page">
+
+        <div class="eyebrow">03 / CONNECTED KNOWLEDGE</div>
+
+        <h1 class="page-title">Your sources.<br><em>One workspace.</em></h1>
+
+        <p class="page-description">
+            Explore the three knowledge sources available through MCP.
+        </p>
+
+        <div class="source-grid">
+
+            <article class="source-card">
+                <div class="source-symbol">GH</div>
+                <span class="eyebrow">01 / REMOTE SOURCE</span>
+                <h2>GitHub</h2>
+                <p>Explore public profiles, repositories, issues and commits.</p>
+                <span class="source-tag">5 MCP tools</span>
+
+                <form id="github-form" class="source-form">
+                    <label for="github-user">GitHub username</label>
+                    <input id="github-user" placeholder="e.g. microsoft" required>
+                    <button class="primary-btn" type="submit">
+                        Explore profile ↗
+                    </button>
+                </form>
+            </article>
+
+            <article class="source-card">
+                <div class="source-symbol">FS</div>
+                <span class="eyebrow">02 / LOCAL SOURCE</span>
+                <h2>Workspace</h2>
+                <p>Explore and understand permitted files in your local workspace.</p>
+                <span class="source-tag">3 MCP tools</span>
+
+                <button class="secondary-btn"
+                    data-prompt="List all available workspace files.">
+                    Browse files ↗
+                </button>
+            </article>
+
+            <article class="source-card">
+                <div class="source-symbol">DB</div>
+                <span class="eyebrow">03 / STRUCTURED SOURCE</span>
+                <h2>SQLite</h2>
+                <p>Explore developers, projects and task information.</p>
+                <span class="source-tag">5 MCP tools</span>
+
+                <button class="secondary-btn"
+                    data-prompt="Give me a summary of all development tasks.">
+                    Explore database ↗
+                </button>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOOLS -->
+
+    <section id="tools" class="page">
+
+        <div class="eyebrow">04 / MCP TOOL LIBRARY</div>
+
+        <h1 class="page-title">Small tools.<br><em>Powerful possibilities.</em></h1>
+
+        <p class="page-description">
+            Discover the capabilities registered with the ContextForge MCP server.
+        </p>
+
+        <div class="toolbar">
+            <input id="tool-search" placeholder="Search available tools...">
+
+            <select id="tool-filter">
+                <option value="all">All categories</option>
+                <option value="github">GitHub</option>
+                <option value="files">Workspace</option>
+                <option value="database">Database</option>
+                <option value="system">System</option>
+            </select>
+        </div>
+
+        <div id="tools-grid" class="tools-grid">
+            <p>Loading registered tools...</p>
+        </div>
+
+    </section>
+
+
+    <!-- ACTIVITY -->
+
+    <section id="activity" class="page">
+
+        <div class="eyebrow">05 / EXECUTION JOURNAL</div>
+
+        <h1 class="page-title">Every action.<br><em>Accounted for.</em></h1>
+
+        <p class="page-description">
+            Inspect recent completed agent requests and the tools they used.
+        </p>
+
+        <div class="activity-header">
+            <span id="activity-count">0 requests</span>
+            <button id="refresh-activity" class="secondary-btn">
+                Refresh ↻
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="activity-table">
+                <thead>
+                    <tr>
+                        <th>Request</th>
+                        <th>Tools used</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+
+                <tbody id="activity-body">
+                    <tr>
+                        <td colspan="5">No activity loaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p class="small-note">
+            The latest 50 completed requests are retained until the server restarts.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>ContextForge © 2026</span>
+    <span>MCP · LangGraph · FastAPI</span>
+    <span>Built for curious developers.</span>
+</footer>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
